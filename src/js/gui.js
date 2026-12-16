@@ -344,6 +344,8 @@ function changeView(event, classes=null){
 					//if (('extraNode' in params.plotData[d.source])) return 'white';
 					if (cls.includes('GW') && cls.includes('BH')) return params.colors.GWBH;
 					if (cls.includes('GW') && cls.includes('NS')) return params.colors.GWNS;
+					if (params.highlightGaia && cls.includes('GaiaBH')) return params.colors.GaiaBH;
+					if (params.highlightGaia && cls.includes('GaiaNS')) return params.colors.GaiaNS;
 					if (cls.includes('EM') && cls.includes('BH')) return params.colors.EMBH;
 					if (cls.includes('EM') && cls.includes('NS')) return params.colors.EMNS;
 					return 'white';
@@ -620,6 +622,36 @@ function applyToggles(classes=null, svgElem=params.SVG, duration=params.fadeTran
 		tog = classes[j+1].replace('toggle','');;
 	}
 
+	if (tog == 'highlightGaia'){
+		params.highlightGaia = !params.highlightGaia;
+		var gaiaBHColor = params.highlightGaia ? params.colors.GaiaBH : params.colors.EMBH;
+		var gaiaNSColor = params.highlightGaia ? params.colors.GaiaNS : params.colors.EMNS;
+		svgElem.selectAll('.dot.GaiaBH').transition().duration(duration)
+			.style('fill', gaiaBHColor)
+			.style('stroke', gaiaBHColor);
+		svgElem.selectAll('.link.GaiaBH').transition().duration(duration)
+			.style('stroke', gaiaBHColor);
+		svgElem.selectAll('.dot.GaiaNS').transition().duration(duration)
+			.style('fill', gaiaNSColor)
+			.style('stroke', gaiaNSColor);
+		svgElem.selectAll('.link.GaiaNS').transition().duration(duration)
+			.style('stroke', gaiaNSColor);
+		// Re-render annotations so the legend includes/removes Gaia categories cleanly
+		var w = svgElem.node() ? parseFloat(svgElem.style('width')) + params.SVGmargin.left + params.SVGmargin.right : null;
+		var h = svgElem.node() ? parseFloat(svgElem.style('height')) + params.SVGmargin.top + params.SVGmargin.bottom : null;
+		if (w && h) {
+			var pad = {'top': 10, 'bottom':0.07*(h - params.SVGmargin.top - params.SVGmargin.bottom),'left': 0.05*(w - params.SVGmargin.left - params.SVGmargin.right),'right':10};
+			addPlotAnnotations(svgElem, w - params.SVGmargin.left - params.SVGmargin.right, h - params.SVGmargin.top - params.SVGmargin.bottom, pad);
+			if (params.hidden['plotTitle']) svgElem.selectAll('.plotTitle').style('opacity', 0);
+			if (params.hidden['plotLegend']) svgElem.selectAll('.plotLegend').style('opacity', 0);
+			if (params.hidden['BH']) svgElem.selectAll('.legendText.BH').style('display', 'none').style('opacity', 0);
+			if (params.hidden['NS']) svgElem.selectAll('.legendText.NS').style('display', 'none').style('opacity', 0);
+			if (params.hidden['GW']) svgElem.selectAll('.legendText.GW').style('display', 'none').style('opacity', 0);
+			if (params.hidden['EM']) svgElem.selectAll('.legendText.EM').style('display', 'none').style('opacity', 0);
+		}
+		return;
+	}
+
 	var doToggle = true;
 	if (tog == 'massGap' && params.viewType != 'default') doToggle = false;
 
@@ -668,6 +700,20 @@ function applyToggles(classes=null, svgElem=params.SVG, duration=params.fadeTran
 		console.log('toggling newData')
 		resetOpacities('.newData', params.hidden['newData'], duration, [], svgElem);
 	}
+
+	//ensure Gaia color state is synced
+	var gaiaBHColorSync = params.highlightGaia ? params.colors.GaiaBH : params.colors.EMBH;
+	var gaiaNSColorSync = params.highlightGaia ? params.colors.GaiaNS : params.colors.EMNS;
+	svgElem.selectAll('.dot.GaiaBH')
+		.style('fill', gaiaBHColorSync)
+		.style('stroke', gaiaBHColorSync);
+	svgElem.selectAll('.link.GaiaBH')
+		.style('stroke', gaiaBHColorSync);
+	svgElem.selectAll('.dot.GaiaNS')
+		.style('fill', gaiaNSColorSync)
+		.style('stroke', gaiaNSColorSync);
+	svgElem.selectAll('.link.GaiaNS')
+		.style('stroke', gaiaNSColorSync);
 
 	console.log('done toggling', tog, toHide)
 }

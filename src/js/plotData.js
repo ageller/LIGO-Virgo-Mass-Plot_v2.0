@@ -186,7 +186,7 @@ function addPlotAnnotations(svg, SVGwidth, SVGheight, SVGpadding){
 		.attr('dy', '0px')
 		.style('fill',params.colors.GWBH)
 		.style('font-size', 0.015*SVGwidth + 'px')
-		.text('LIGO-Virgo-KAGRA Black Holes');
+		.text('LVK Black Holes');
 	var offset = (GWBH.node().getBoundingClientRect().width + 0.01*SVGwidth)/params.SVGscale;
 	var GWNS = legend.append('text')
 		.attr('class', 'legendText GW NS toggledOn')
@@ -196,7 +196,7 @@ function addPlotAnnotations(svg, SVGwidth, SVGheight, SVGpadding){
 		.attr('dy', '0px')
 		.style('fill',params.colors.GWNS)
 		.style('font-size', 0.015*SVGwidth + 'px')
-		.text('LIGO-Virgo-KAGRA Neutron Stars');
+		.text('LVK Neutron Stars');
 	offset += (GWNS.node().getBoundingClientRect().width + 0.01*SVGwidth)/params.SVGscale;
 	var EMBH = legend.append('text')
 		.attr('class', 'legendText EM BH toggledOn')
@@ -217,6 +217,28 @@ function addPlotAnnotations(svg, SVGwidth, SVGheight, SVGpadding){
 		.style('fill',params.colors.EMNS)
 		.style('font-size', 0.015*SVGwidth + 'px')
 		.text('EM Neutron Stars');
+	if (params.highlightGaia){
+		offset += (EMNS.node().getBoundingClientRect().width + 0.01*SVGwidth)/params.SVGscale;
+		var GaiaBH = legend.append('text')
+			.attr('class', 'legendText EM BH GaiaBH toggledOn')
+			.attr('x', x0 + offset + 'px')
+			.attr('y', '0px')
+			.attr('dx', '0px')
+			.attr('dy', '0px')
+			.style('fill',params.colors.GaiaBH)
+			.style('font-size', 0.015*SVGwidth + 'px')
+			.text('Gaia Black Holes');
+		offset += (GaiaBH.node().getBoundingClientRect().width + 0.01*SVGwidth)/params.SVGscale;
+		var GaiaNS = legend.append('text')
+			.attr('class', 'legendText EM NS GaiaNS toggledOn')
+			.attr('x', x0 + offset + 'px')
+			.attr('y', '0px')
+			.attr('dx', '0px')
+			.attr('dy', '0px')
+			.style('fill',params.colors.GaiaNS)
+			.style('font-size', 0.015*SVGwidth + 'px')
+			.text('Gaia Neutron Stars');
+	}
 
 	var legendBbox = legend.node().getBoundingClientRect();
 	var legendY = legendBbox.height + titleBbox.height;
@@ -489,6 +511,10 @@ function defineColor(d, classStr){
 
         // if there is a type in EM data, use that
         if (tp == 'EM'){
+            if (params.highlightGaia){
+                if (params.data[d.dataIndex].category == 'Gaia BH') return params.colors.GaiaBH;
+                if (params.data[d.dataIndex].category == 'Gaia NS Candidate') return params.colors.GaiaNS;
+            }
             if ('type' in params.data[d.dataIndex]){
                 let check = params.data[d.dataIndex].type;
                 if (check == 'EM' | check == 'BH') rem = check;

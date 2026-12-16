@@ -46,7 +46,8 @@ var params = new function() {
 	this.controlsX = 0.;
 
 	//this.colors = {'GWBH':'#00BFFF','GWNS':'#d78122', 'EMBH':'#6b509f', 'EMNS':'#dfc23f' };
-	this.colors = {'GWBH':'#00BFFF','GWNS':'#d78122', 'EMBH':'#D81B60', 'EMNS':'#dbed9f' };
+	this.colors = {'GWBH':'#00BFFF','GWNS':'#d78122', 'EMBH':'#D81B60', 'EMNS':'#dbed9f', 'GaiaBH':'#00BFA5', 'GaiaNS':'#9C27B0' };
+	this.highlightGaia = false;
 
 	//default opacities for objects
 	this.opMass = 0.75;
