@@ -513,7 +513,7 @@ function defineColor(d, classStr){
         if (tp == 'EM'){
             if (params.highlightGaia){
                 if (params.data[d.dataIndex].category == 'Gaia BH') return params.colors.GaiaBH;
-                if (params.data[d.dataIndex].category == 'Gaia NS Candidate') return params.colors.GaiaNS;
+                if (params.data[d.dataIndex].category == 'Gaia NS' || params.data[d.dataIndex].category == 'Gaia NS Candidate') return params.colors.GaiaNS;
             }
             if ('type' in params.data[d.dataIndex]){
                 let check = params.data[d.dataIndex].type;

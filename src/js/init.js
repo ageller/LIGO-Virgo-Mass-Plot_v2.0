@@ -434,7 +434,7 @@ function compileData(){
 		if (d.messenger == 'EM' && d.mass != null) {
 			var gaiaCls = '';
 			if (d.category == 'Gaia BH') gaiaCls = ' GaiaBH';
-			else if (d.category == 'Gaia NS Candidate') gaiaCls = ' GaiaNS';
+            else if (d.category == 'Gaia NS' || d.category == 'Gaia NS Candidate') gaiaCls = ' GaiaNS';
 			params.plotData.push({'dataIndex':i, 'mass':d.mass, 'classString':'name-'+cleanString(d.commonName)+ ' ' + getRem(d.mass, d.messenger, d.type) + gaiaCls + ' dot mf EM clickable', 'qmark':(d.special==2),'parent':true,'commonName':d.commonName, });
 		}
 		
